@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'io.github.hcode91.boxdroid'
+    namespace 'com.hcode91.boxdroid'
     compileSdk 35
 
     defaultConfig {
-        applicationId 'io.github.hcode91.boxdroid'
+        applicationId 'com.hcode91.boxdroid'
         minSdk 29
         targetSdk 35
         versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
