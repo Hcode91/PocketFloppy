@@ -38,7 +38,10 @@ jobs:
 
       - name: Build native libraries (SDL3 + 86Box)
         run: |
-          export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          # A fixed NDK: the runner's "latest" moves (NDK 30 plus CMake 4 broke openal-soft's build).
+          NDK_VERSION=27.3.13750724
+          yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" > /dev/null
+          export ANDROID_NDK_HOME="$ANDROID_SDK_ROOT/ndk/$NDK_VERSION"
           export VCPKG_ROOT="$VCPKG_INSTALLATION_ROOT"
           echo "NDK: $ANDROID_NDK_HOME  vcpkg: $VCPKG_ROOT"
           set +e
