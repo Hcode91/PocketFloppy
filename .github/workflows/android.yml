@@ -79,6 +79,8 @@ jobs:
           path: out/*.apk
 
       - name: Publish to the "latest" release
+        # Only master's builds; test builds (such as upstream-sync) stay as artifacts.
+        if: github.ref == 'refs/heads/master'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

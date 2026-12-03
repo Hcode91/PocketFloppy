@@ -1,0 +1,106 @@
+# Weekly check for new 86Box code. New commits are merged into the BRANCH branch, a test
+# build of it is started, and a pull request into master is opened: merge it when the build is
+# good. Nothing is ever pushed to master by this workflow.
+#
+# Workflow files stay ours: upstream changes to .github/workflows are left out (and listed in the
+# run summary). Pushing upstream commits that ever touched a workflow file needs a token with the
+# "workflows" permission, which the built-in one lacks: add a fine-grained personal access token
+# for this repo (Contents and Workflows: read and write) as the secret SYNC_TOKEN.
+name: Sync from 86Box
+
+on:
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: upstream-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      UPSTREAM: 86Box/86Box
+      UPSTREAM_BRANCH: master
+      BRANCH: upstream-sync
+      BUILD_WORKFLOW: android.yml
+      GH_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+          token: ${{ secrets.SYNC_TOKEN || github.token }}
+
+      - name: Merge new upstream commits
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream "https://github.com/$UPSTREAM"
+          git fetch --no-tags -q upstream "$UPSTREAM_BRANCH"
+          summary() { echo "$1" >> "$GITHUB_STEP_SUMMARY"; echo "$1"; }
+
+          if git merge-base --is-ancestor "upstream/$UPSTREAM_BRANCH" HEAD; then
+            summary "Already up to date with $UPSTREAM: nothing to do."
+            exit 0
+          fi
+          count=$(git rev-list --count "HEAD..upstream/$UPSTREAM_BRANCH")
+          git checkout -q -B "$BRANCH"
+
+          if ! git merge --no-edit -q "upstream/$UPSTREAM_BRANCH" -m "Merge $count new commit(s) from $UPSTREAM"; then
+            # Clashes in workflow files: keep ours. Any other clash needs a person.
+            for f in $(git diff --name-only --diff-filter=U); do
+              case "$f" in
+                .github/workflows/*)
+                  if git cat-file -e "master:$f" 2>/dev/null; then git checkout -q master -- "$f"; else git rm -q "$f"; fi ;;
+              esac
+            done
+            left=$(git diff --name-only --diff-filter=U)
+            if [ -n "$left" ]; then
+              summary "### $count new commit(s) from $UPSTREAM clash with our changes"
+              summary "Nothing was pushed. Files that clash:"
+              summary "$(echo "$left" | sed 's/^/- /')"
+              echo "::error::Upstream changes clash with ours in: $(echo $left)"
+              exit 1
+            fi
+            git commit -q --no-edit
+          fi
+
+          # Keep our own workflow files exactly as they are on master.
+          skipped=$(git diff --name-only master HEAD -- .github/workflows || true)
+          if [ -n "$skipped" ]; then
+            for f in $skipped; do
+              if git cat-file -e "master:$f" 2>/dev/null; then git checkout -q master -- "$f"; else git rm -q "$f"; fi
+            done
+            git commit -q --amend --no-edit
+          fi
+
+          if ! git push -q --force origin "$BRANCH" 2> push.err; then
+            cat push.err
+            if grep -q "workflow" push.err; then
+              summary "Couldn't push: the new upstream commits change workflow files, which needs the SYNC_TOKEN secret (see the top of this workflow)."
+            fi
+            exit 1
+          fi
+          summary "### Merged $count new commit(s) from $UPSTREAM into \`$BRANCH\`"
+          [ -n "$skipped" ] && summary "Upstream workflow changes left out: $(echo $skipped)"
+
+          gh workflow run "$BUILD_WORKFLOW" --ref "$BRANCH" && summary "Started a test build of \`$BRANCH\`."
+
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number -q '.[].number')" ]; then
+            if gh pr create --base master --head "$BRANCH" \
+                 --title "Sync with $UPSTREAM" \
+                 --body "New commits from [$UPSTREAM](https://github.com/$UPSTREAM). The test build runs on \`$BRANCH\`; merge this when it builds and the app still works."; then
+              summary "Opened a pull request into master."
+            else
+              summary "Could not open a pull request. Allow it under Settings → Actions → General → \"Allow GitHub Actions to create and approve pull requests\", or merge \`$BRANCH\` into master by hand."
+            fi
+          else
+            summary "The open pull request from \`$BRANCH\` now has the new commits."
+          fi
