@@ -319,7 +319,7 @@ last_known_path(OsdView view, char *mounted, char *(&history)[entries])
 }
 
 #ifdef __ANDROID__
-/* 86BoxDroid: with nothing mounted before, start in /sdcard/86BoxDroid/isos
+/* PocketFloppy: with nothing mounted before, start in /sdcard/PocketFloppy/isos
  * or /floppies (set by EmulatorActivity) instead of the filesystem root. */
 static const char *
 android_default_dir(const char *found, const char *env)

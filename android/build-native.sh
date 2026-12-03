@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the native side of 86BoxDroid (SDL3 + 86Box as libmain.so) for
+# Builds the native side of PocketFloppy (SDL3 + 86Box as libmain.so) for
 # arm64 Android and copies the results into the Gradle project.
 #
 # Needs: ANDROID_NDK_HOME (NDK r26+), VCPKG_ROOT (a vcpkg checkout),

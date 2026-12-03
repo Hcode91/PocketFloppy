@@ -1,14 +1,16 @@
-# 86BoxDroid
+# PocketFloppy
 
 An Android port of [86Box](https://86box.net) for playing Windows 95/98-era PC games on a phone.
 It uses 86Box's own SDL front end (with its on-screen menu) plus a small Android launcher.
+PocketFloppy was called 86BoxDroid; files in an old `/sdcard/86BoxDroid` folder move over on first start.
+It is an unofficial port and not affiliated with the 86Box project.
 
 **Download:** the newest APK is always on the [latest release](../../releases/tag/latest).
 
 ## First run
-1. Allow file access (so you can drop files into `/sdcard/86BoxDroid`).
+1. Allow file access (so you can drop files into `/sdcard/PocketFloppy`).
 2. Tap **Download ROMs**: this fetches the 86Box BIOS set from github.com/86Box/roms.
-3. Put a Windows 95/98 CD image in `/sdcard/86BoxDroid/isos/` (and a boot floppy in `floppies/` if your CD isn't bootable).
+3. Put a Windows 95/98 CD image in `/sdcard/PocketFloppy/isos/` (and a boot floppy in `floppies/` if your CD isn't bootable).
 4. **Start PC**, press Back to open the menu, mount the CD/floppy, and reset.
 
 ## Touch controls

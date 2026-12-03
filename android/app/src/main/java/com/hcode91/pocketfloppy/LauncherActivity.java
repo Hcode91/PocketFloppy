@@ -1,4 +1,4 @@
-package com.hcode91.boxdroid;
+package com.hcode91.pocketfloppy;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -84,7 +84,7 @@ public class LauncherActivity extends Activity {
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(dp(24), dp(32), dp(24), dp(32));
 
-        TextView title = text("86BoxDroid", 30, true);
+        TextView title = text("PocketFloppy", 30, true);
         title.setGravity(Gravity.CENTER_HORIZONTAL);
         col.addView(title);
         TextView sub = text("Windows 95/98-era PC emulator (86Box)", 15, false);
@@ -108,7 +108,7 @@ public class LauncherActivity extends Activity {
                 + "• Tap then touch and drag: hold the left button\n"
                 + "• Three-finger tap: on-screen keyboard\n"
                 + "• Back button or four-finger tap: menu (mount CDs/floppies, reset, quit)\n\n"
-                + "Files live in /sdcard/86BoxDroid:\n"
+                + "Files live in /sdcard/PocketFloppy:\n"
                 + "• isos/ – put your Windows 95/98 CD image (.iso) here\n"
                 + "• floppies/ – boot floppy images (.img)\n"
                 + "• vm/ – the PC's settings (86box.cfg) and 2 GB hard disk\n\n"
@@ -166,7 +166,7 @@ public class LauncherActivity extends Activity {
     }
 
     private void showError(String msg) {
-        new AlertDialog.Builder(this).setTitle("86BoxDroid").setMessage(msg)
+        new AlertDialog.Builder(this).setTitle("PocketFloppy").setMessage(msg)
                 .setPositiveButton(android.R.string.ok, null).show();
     }
 
@@ -199,7 +199,7 @@ public class LauncherActivity extends Activity {
         c.setInstanceFollowRedirects(true);
         c.setConnectTimeout(20000);
         c.setReadTimeout(60000);
-        c.setRequestProperty("User-Agent", "86BoxDroid");
+        c.setRequestProperty("User-Agent", "PocketFloppy");
         return c;
     }
 

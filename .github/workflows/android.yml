@@ -67,12 +67,12 @@ jobs:
       - name: Name APK
         run: |
           mkdir -p out
-          cp android/app/build/outputs/apk/debug/app-debug.apk "out/86BoxDroid-${GITHUB_RUN_NUMBER}.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "out/PocketFloppy-${GITHUB_RUN_NUMBER}.apk"
           ls -la out
 
       - uses: actions/upload-artifact@v4
         with:
-          name: 86BoxDroid-apk
+          name: PocketFloppy-apk
           path: out/*.apk
 
       - name: Publish to the "latest" release
@@ -81,6 +81,6 @@ jobs:
         run: |
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
           gh release create latest out/*.apk \
-            --title "86BoxDroid build ${GITHUB_RUN_NUMBER}" \
+            --title "PocketFloppy build ${GITHUB_RUN_NUMBER}" \
             --notes "Automatic build from ${GITHUB_SHA::7}. Install the APK on an arm64 Android phone (Android 10+)." \
             --prerelease --target "$GITHUB_SHA"

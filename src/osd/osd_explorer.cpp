@@ -16,7 +16,7 @@ namespace fs = std::filesystem;
 #else
 #include "filesystem.hpp"
 
-/* 86BoxDroid: on a touchscreen a single tap opens a folder (double-taps are
+/* PocketFloppy: on a touchscreen a single tap opens a folder (double-taps are
  * unreliable because fingers drift); files still need a double-tap or Load. */
 #ifdef __ANDROID__
 #    define EXPLORER_OPEN_CLICK(entry) (ImGui::IsMouseDoubleClicked(0) || (entry).kind != EntryKind::File)

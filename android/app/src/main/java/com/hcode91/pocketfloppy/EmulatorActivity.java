@@ -1,4 +1,4 @@
-package com.hcode91.boxdroid;
+package com.hcode91.pocketfloppy;
 
 import android.os.Bundle;
 import android.system.ErrnoException;
@@ -10,7 +10,7 @@ import org.libsdl.app.SDLActivity;
 
 /** Runs 86Box (libmain.so) full screen through SDL3. */
 public class EmulatorActivity extends SDLActivity {
-    private static final String TAG = "86BoxDroid";
+    private static final String TAG = "PocketFloppy";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

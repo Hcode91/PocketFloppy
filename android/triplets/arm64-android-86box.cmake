@@ -1,4 +1,4 @@
-# vcpkg triplet for 86BoxDroid: static arm64 libraries that share the
+# vcpkg triplet for PocketFloppy: static arm64 libraries that share the
 # app's libc++ (c++_shared) and target Android 10 (API 29).
 set(VCPKG_TARGET_ARCHITECTURE arm64)
 set(VCPKG_CRT_LINKAGE dynamic)

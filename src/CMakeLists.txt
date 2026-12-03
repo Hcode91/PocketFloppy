@@ -24,7 +24,7 @@ if(APPLE)
     set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
 endif()
 
-# 86BoxDroid: on Android the emulator is a shared library (libmain.so)
+# PocketFloppy: on Android the emulator is a shared library (libmain.so)
 # loaded by SDL's Java activity instead of an executable.
 macro(_86box_add_target name)
     if(ANDROID)

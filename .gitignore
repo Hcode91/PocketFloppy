@@ -73,7 +73,7 @@ CMakeLists.txt.user
 *.*.orig
 *.*.rej
 
-# 86BoxDroid build outputs
+# PocketFloppy build outputs
 /build-android/
 /android/.gradle/
 /android/app/build/

@@ -11,5 +11,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "86BoxDroid"
+rootProject.name = "PocketFloppy"
 include ':app'

@@ -1,4 +1,4 @@
-package com.hcode91.boxdroid;
+package com.hcode91.pocketfloppy;
 
 import android.content.Context;
 import android.os.Build;
@@ -11,7 +11,7 @@ import java.io.InputStream;
 import java.io.RandomAccessFile;
 import java.nio.charset.StandardCharsets;
 
-/** Where 86BoxDroid keeps its files: /sdcard/86BoxDroid/{roms,vm,isos,floppies}. */
+/** Where PocketFloppy keeps its files: /sdcard/PocketFloppy/{roms,vm,isos,floppies}. */
 final class Storage {
     /** 2 GB IDE disk: 4161 cylinders x 16 heads x 63 sectors x 512 bytes. */
     static final long HDD_BYTES = 4161L * 16L * 63L * 512L;
@@ -24,7 +24,9 @@ final class Storage {
         return true; // pre-Android 11: covered by the legacy storage permissions
     }
 
-    static File root()     { return new File(Environment.getExternalStorageDirectory(), "86BoxDroid"); }
+    static File root()     { return new File(Environment.getExternalStorageDirectory(), "PocketFloppy"); }
+    /** The folder this app used while it was called 86BoxDroid. */
+    static File oldRoot()  { return new File(Environment.getExternalStorageDirectory(), "86BoxDroid"); }
     static File roms()     { return new File(root(), "roms"); }
     static File vm()       { return new File(root(), "vm"); }
     static File isos()     { return new File(root(), "isos"); }
@@ -33,6 +35,9 @@ final class Storage {
     static File hdd()      { return new File(vm(), "win95.img"); }
 
     static void makeFolders() {
+        // Moves files over from the 86BoxDroid days, once, so ROMs, the VM and disc images carry on working.
+        File old = oldRoot();
+        if (old.isDirectory() && !root().exists()) old.renameTo(root());
         root().mkdirs();
         roms().mkdirs();
         vm().mkdirs();

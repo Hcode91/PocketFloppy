@@ -276,7 +276,7 @@ endif()
 set(CMAKE_TOP_LEVEL_PROCESSED TRUE)
 
 if(ANDROID)
-    # 86BoxDroid: import zlib here so ZLIB::ZLIB is visible to every
+    # PocketFloppy: import zlib here so ZLIB::ZLIB is visible to every
     # subdirectory (libpng's and libchdr's targets link against it).
     find_library(BOXDROID_ZLIB NAMES libz.a z REQUIRED)
     find_path(BOXDROID_ZLIB_INC zlib.h REQUIRED)
@@ -291,6 +291,6 @@ if(ANDROID)
     set(ZLIB_LIBRARIES "${BOXDROID_ZLIB}")
     set(ZLIB_INCLUDE_DIR "${BOXDROID_ZLIB_INC}")
     set(ZLIB_INCLUDE_DIRS "${BOXDROID_ZLIB_INC}")
-    message(STATUS "86BoxDroid zlib: ${BOXDROID_ZLIB}")
+    message(STATUS "PocketFloppy zlib: ${BOXDROID_ZLIB}")
 endif()
 add_subdirectory(src)

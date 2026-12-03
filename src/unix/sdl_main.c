@@ -51,7 +51,7 @@
  * main() below accordingly. */
 #    include <SDL3/SDL_main.h>
 
-/* 86BoxDroid touch controls: the screen works like a laptop trackpad.
+/* PocketFloppy touch controls: the screen works like a laptop trackpad.
  *   - drag one finger         : move the pointer
  *   - tap                     : left click
  *   - tap, then touch and drag: hold the left button (drag windows, select)
